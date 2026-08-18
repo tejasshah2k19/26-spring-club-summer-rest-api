@@ -14,7 +14,7 @@ public class SubjectEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	Integer subjectId;
 
-	String subjectName;
+	String subjectName;//required --number -- range  XXX@XXX.XXX ---dto 
 
 	public Integer getSubjectId() {
 		return subjectId;

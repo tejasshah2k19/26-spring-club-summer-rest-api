@@ -10,9 +10,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.dto.SubjectDTO;
 import com.entity.SubjectEntity;
 import com.repository.SubjectRepository;
 import com.service.SubjectService;
+
+import jakarta.validation.Valid;
 
 @RestController
 public class SubjectController {
@@ -25,13 +28,13 @@ public class SubjectController {
 	
 	// subject add
 	@PostMapping("/subjects")
-	public SubjectEntity addSubject(@RequestBody SubjectEntity subjectEntity) {
+	public SubjectDTO addSubject(@Valid @RequestBody SubjectDTO subject) {
 
 		//	validation
 		// duplicate check
 		
-		subjectRepository.save(subjectEntity);// insert query
-		return subjectEntity;
+//		subjectRepository.save(subjectEntity);// insert query
+		return subject;
 	}
 
 	@GetMapping("/subjects")

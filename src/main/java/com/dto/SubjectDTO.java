@@ -8,13 +8,9 @@ import jakarta.validation.constraints.Pattern;
 public class SubjectDTO {
 
 	
-	@Min(value = 1)
-	@Max(value = 100000)
-	@Pattern(regexp = "[0-9]+")
 	Integer subjectId;
 	
 	@NotBlank(message = "Please Enter SubjectName")
-	@Pattern(regexp = "[a-zA-z]+")
 	String subjectName;
 
 	

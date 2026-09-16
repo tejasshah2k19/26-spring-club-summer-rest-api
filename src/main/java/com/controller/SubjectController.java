@@ -3,6 +3,8 @@ package com.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,16 +27,17 @@ public class SubjectController {
 
 	@Autowired
 	SubjectService subjectService;
-	
-	// subject add
-	@PostMapping("/subjects")
-	public SubjectDTO addSubject(@Valid @RequestBody SubjectDTO subject) {
 
-		//	validation
+	// subject add
+	@PostMapping("subjects")
+	public ResponseEntity<SubjectDTO> addSubject(@Valid @RequestBody SubjectDTO subject) {
+
+		// validation
 		// duplicate check
-		
+
 //		subjectRepository.save(subjectEntity);// insert query
-		return subject;
+		return new ResponseEntity<>(subject, HttpStatus.CREATED);
+		
 	}
 
 	@GetMapping("/subjects")
@@ -48,8 +51,8 @@ public class SubjectController {
 	public SubjectEntity getSubject(@PathVariable Integer subjectId) {
 
 		return subjectService.getSubjectById(subjectId);
-		
-	}//status code
+
+	}// status code
 
 	@DeleteMapping("/subjects/{subjectId}")
 	public String deleteSubject(@PathVariable Integer subjectId) {

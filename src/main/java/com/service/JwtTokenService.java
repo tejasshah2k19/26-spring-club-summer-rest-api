@@ -28,6 +28,6 @@ public class JwtTokenService {
 	
 	
 	public String generateToken(String email) {
-		return jwt.getUsername(email);
+		return jwt.generateToken(email);
 	}
 }

@@ -10,12 +10,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.dto.SubjectDTO;
 import com.entity.SubjectEntity;
 import com.repository.SubjectRepository;
 import com.service.SubjectService;
+import com.util.JwtUtil;
 
 import jakarta.validation.Valid;
 
@@ -26,16 +28,23 @@ public class SubjectController {
 	SubjectRepository subjectRepository;
 
 	@Autowired
+	JwtUtil util;
+	
+	@Autowired
 	SubjectService subjectService;
 
 	// subject add
 	@PostMapping("subjects")
-	public ResponseEntity<SubjectDTO> addSubject(@Valid @RequestBody SubjectDTO subject) {
+	public ResponseEntity<SubjectDTO> addSubject(@Valid @RequestBody SubjectDTO subject,@RequestHeader("Authorization") String token) {
 
+		
+		if(util.validateToken(token)==false) {
+			return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+		}
 		// validation
 		// duplicate check
 
-//		subjectRepository.save(subjectEntity);// insert query
+		subjectService.addSubject(subject);
 		return new ResponseEntity<>(subject, HttpStatus.CREATED);
 		
 	}

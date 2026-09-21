@@ -5,8 +5,11 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.dto.SubjectDTO;
 import com.entity.SubjectEntity;
 import com.repository.SubjectRepository;
+
+import jakarta.validation.Valid;
 
 @Service
 public class SubjectService {
@@ -22,5 +25,11 @@ public class SubjectService {
 		} else {
 			return null;
 		}
+	}
+
+	public void addSubject(SubjectDTO subject) {
+		SubjectEntity subjectEntity  = new SubjectEntity();
+		subjectEntity.setSubjectName(subject.getSubjectName());
+		subjectRepository.save(subjectEntity);
 	}
 }
